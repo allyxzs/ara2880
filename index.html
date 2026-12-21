@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2880 · Historian · Legends</title><meta name="description" content="Stories handed down for generations — treasured as heritage, not as proven fact.">
+<style>
+:root{--c:#581c87;--soft:#f3e8ff}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout0">
+<header><div class="icon">🐉</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="legends"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2880 · <a href="https://allyxzs.github.io/ara2899/" id="home"></a></footer>
+<script>
+const D={"num": 2880, "role": 0, "theme": "legends", "kind": "story", "content": {"facts": [{"en": "A legend is a traditional story often linked to a real place or person, but its details are not proven history.", "es": "Una leyenda es una historia tradicional a menudo vinculada a un lugar o persona real, pero sus detalles no son historia probada.", "pt": "Uma lenda é uma história tradicional muitas vezes ligada a um lugar ou pessoa real, mas seus detalhes não são história comprovada."}, {"en": "Legends change as they are retold: each generation adds local places, heroes and moral lessons.", "es": "Las leyendas cambian al volver a contarse: cada generación añade lugares locales, héroes y lecciones morales.", "pt": "Lendas mudam ao serem recontadas: cada geração acrescenta lugares locais, heróis e lições morais."}, {"en": "Many legends explained natural wonders — mountains, lakes and strange rocks — before science offered other explanations.", "es": "Muchas leyendas explicaban maravillas naturales —montañas, lagos y rocas extrañas— antes de que la ciencia ofreciera otras explicaciones.", "pt": "Muitas lendas explicavam maravilhas naturais — montanhas, lagos e pedras estranhas — antes de a ciência oferecer outras explicações."}, {"en": "Oral storytelling kept legends alive for centuries before they were written down, so the earliest version is often lost.", "es": "La narración oral mantuvo vivas las leyendas durante siglos antes de escribirse, por lo que la versión más antigua a menudo se perdió.", "pt": "A contação oral manteve lendas vivas por séculos antes de serem escritas, por isso a versão mais antiga muitas vezes se perdeu."}, {"en": "Folklorists compare variants of the same tale across regions to trace how stories travelled with traders and migrants.", "es": "Los folcloristas comparan variantes del mismo relato entre regiones para rastrear cómo las historias viajaron con comerciantes y migrantes.", "pt": "Folcloristas comparam variantes do mesmo conto entre regiões para rastrear como histórias viajaram com comerciantes e migrantes."}, {"en": "A famous name in a legend does not prove the events happened; historians look for independent documents and archaeology.", "es": "Un nombre famoso en una leyenda no prueba que los hechos ocurrieran; los historiadores buscan documentos independientes y arqueología.", "pt": "Um nome famoso numa lenda não prova que os eventos aconteceram; historiadores buscam documentos independentes e arqueologia."}], "items": [{"detail": {"en": "Legend, not proven fact: about 1800 BC, Mesopotamian tablets told of King Gilgamesh seeking eternal life; the tale grew from older poems.", "es": "Leyenda, no hecho probado: hacia el 1800 a.C., tablillas mesopotámicas contaban del rey Gilgamesh en busca de la vida eterna; el relato creció de poemas más antiguos.", "pt": "Lenda, não fato comprovado: por volta de 1800 a.C., tabuletas mesopotâmicas contavam do rei Gilgamesh em busca da vida eterna; o conto cresceu de poemas mais antigos."}, "name": {"en": "Epic of Gilgamesh", "es": "Epopeya de Gilgamesh", "pt": "Epopeia de Gilgamesh"}, "year": -1800}, {"detail": {"en": "Legend, not proven fact: about 1136, Geoffrey of Monmouth's history popularised Arthur, Merlin and the Round Table across Europe.", "es": "Leyenda, no hecho probado: hacia 1136, la historia de Geoffrey de Monmouth popularizó a Arturo, Merlín y la Mesa Redonda por Europa.", "pt": "Lenda, não fato comprovado: por volta de 1136, a história de Geoffrey de Monmouth popularizou Artur, Merlin e a Távola Redonda pela Europa."}, "name": {"en": "King Arthur legends", "es": "Leyendas del rey Arturo", "pt": "Lendas do Rei Artur"}, "year": 1136}, {"detail": {"en": "Legend, not proven fact: Robin Hood was mentioned in writing about 1377, and later ballads made him the outlaw who robbed the rich.", "es": "Leyenda, no hecho probado: Robin Hood fue mencionado por escrito hacia 1377, y baladas posteriores lo convirtieron en el forajido que robaba a los ricos.", "pt": "Lenda, não fato comprovado: Robin Hood foi mencionado por escrito por volta de 1377, e baladas posteriores fizeram dele o fora da lei que roubava dos ricos."}, "name": {"en": "Robin Hood ballads", "es": "Baladas de Robin Hood", "pt": "Baladas de Robin Hood"}, "year": 1377}, {"detail": {"en": "Legend, not proven fact: in the 1530s, Spanish explorers in South America spread tales of a golden ruler or city that was never found.", "es": "Leyenda, no hecho probado: en la década de 1530, exploradores españoles en América del Sur difundieron relatos de un gobernante o ciudad de oro nunca encontrados.", "pt": "Lenda, não fato comprovado: na década de 1530, exploradores espanhóis na América do Sul espalharam relatos de um governante ou cidade de ouro nunca encontrados."}, "name": {"en": "El Dorado", "es": "El Dorado", "pt": "El Dorado"}, "year": 1530}, {"detail": {"en": "Brazilian legend, not proven fact: the one-legged trickster Saci was already told orally when Monteiro Lobato published a survey and book about him in 1918.", "es": "Leyenda brasileña, no hecho probado: el travieso de una sola pierna, el Saci, ya se contaba oralmente cuando Monteiro Lobato publicó una encuesta y un libro sobre él en 1918.", "pt": "Lenda brasileira, não fato comprovado: o travesso de uma perna só, o Saci, já era contado oralmente quando Monteiro Lobato publicou uma pesquisa e um livro sobre ele em 1918."}, "name": {"en": "Saci-Pererê recorded", "es": "Saci-Pererê registrado", "pt": "Saci-Pererê registrado"}, "year": 1918}, {"detail": {"en": "Legend, not proven fact: modern Loch Ness monster reports spread widely in 1933, but no scientific evidence confirms a large unknown animal.", "es": "Leyenda, no hecho probado: los relatos modernos del monstruo del lago Ness se extendieron en 1933, pero ninguna evidencia científica confirma un gran animal desconocido.", "pt": "Lenda, não fato comprovado: relatos modernos do monstro do Lago Ness se espalharam em 1933, mas nenhuma evidência científica confirma um grande animal desconhecido."}, "name": {"en": "Loch Ness Monster fame", "es": "Fama del monstruo del lago Ness", "pt": "Fama do Monstro do Lago Ness"}, "year": 1933}], "name": {"en": "Legends", "es": "Leyendas", "pt": "Lendas"}, "quiz": [{"answer": 1, "options": [{"en": "A laboratory report", "es": "Un informe de laboratorio", "pt": "Um relatório de laboratório"}, {"en": "A traditional story whose details are not proven", "es": "Una historia tradicional cuyos detalles no están probados", "pt": "Uma história tradicional cujos detalhes não são comprovados"}, {"en": "A legal contract", "es": "Un contrato legal", "pt": "Um contrato legal"}], "q": {"en": "What best describes a legend?", "es": "¿Qué describe mejor una leyenda?", "pt": "O que melhor descreve uma lenda?"}}, {"answer": 2, "options": [{"en": "They were printed only once", "es": "Se imprimieron una sola vez", "pt": "Foram impressas uma única vez"}, {"en": "Nobody ever retold them", "es": "Nadie las volvió a contar", "pt": "Ninguém nunca as recontou"}, {"en": "Retellers adapted them to their place and time", "es": "Quienes las recontaban las adaptaban a su lugar y época", "pt": "Quem recontava adaptava ao seu lugar e tempo"}], "q": {"en": "Why do legends have many versions?", "es": "¿Por qué las leyendas tienen muchas versiones?", "pt": "Por que lendas têm muitas versões?"}}, {"answer": 0, "options": [{"en": "A city or ruler of gold", "es": "Una ciudad o gobernante de oro", "pt": "Uma cidade ou governante de ouro"}, {"en": "A flying ship", "es": "Un barco volador", "pt": "Um navio voador"}, {"en": "A talking mountain", "es": "Una montaña parlante", "pt": "Uma montanha falante"}], "q": {"en": "El Dorado was a legend about what?", "es": "¿El Dorado era una leyenda sobre qué?", "pt": "El Dorado era uma lenda sobre o quê?"}}], "tagline": {"en": "Stories handed down for generations — treasured as heritage, not as proven fact.", "es": "Historias transmitidas por generaciones: valoradas como patrimonio, no como hecho probado.", "pt": "Histórias passadas por gerações — valorizadas como patrimônio, não como fato comprovado."}, "terms": [{"def": {"en": "A traditional story linked to a place or person, handed down without proof of its details.", "es": "Historia tradicional vinculada a un lugar o persona, transmitida sin prueba de sus detalles.", "pt": "História tradicional ligada a um lugar ou pessoa, transmitida sem prova de seus detalhes."}, "term": {"en": "Legend", "es": "Leyenda", "pt": "Lenda"}}, {"def": {"en": "A sacred or origin story explaining the world, gods or customs of a culture.", "es": "Historia sagrada o de origen que explica el mundo, los dioses o las costumbres de una cultura.", "pt": "História sagrada ou de origem que explica o mundo, deuses ou costumes de uma cultura."}, "term": {"en": "Myth", "es": "Mito", "pt": "Mito"}}, {"def": {"en": "The traditional stories, songs, customs and beliefs of a community.", "es": "Historias, canciones, costumbres y creencias tradicionales de una comunidad.", "pt": "Histórias, canções, costumes e crenças tradicionais de uma comunidade."}, "term": {"en": "Folklore", "es": "Folclore", "pt": "Folclore"}}, {"def": {"en": "A different version of the same tale, shaped by another place, teller or time.", "es": "Versión diferente del mismo relato, moldeada por otro lugar, narrador o época.", "pt": "Versão diferente do mesmo conto, moldada por outro lugar, contador ou época."}, "term": {"en": "Variant", "es": "Variante", "pt": "Variante"}}]}, "str": {"en": {"facts": "History facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "timeline": "Timeline", "bce": "BCE", "ce": "CE", "clickOrder": "Click the entries from oldest to newest.", "reset": "Reset", "wellDone": "Perfect order!", "tryAgain": "Not yet — keep going.", "yearsBetween": "Years between the two selected entries:", "pickTwo": "Pick two entries", "add": "Add", "title": "Title", "year": "Year", "detail": "Detail", "records": "My records", "remove": "Remove", "plan": "My plan", "generate": "Generate", "result": "Result", "checklist": "Checklist", "layers": "Layers, youngest first — click in that order:", "distance": "Distance (km)", "speed": "Speed (km/day)", "days": "Estimated days:", "scaleCm": "Map distance (cm)", "scaleRatio": "Scale 1 :", "realKm": "Real distance (km):", "base": "Base side (m)", "height": "Height (m)", "volume": "Volume (m³):", "slope": "Slope angle (°):", "person": "Person", "parent": "Parent / ancestor", "tradition": "Tradition", "when": "When / occasion", "coin": "Coin / piece", "origin": "Origin", "story": "Story seed", "transcribe": "Copy the term exactly:", "verify": "Verify", "exact": "Exact copy!", "differs": "Different — compare letter by letter."}, "pt": {"facts": "Fatos históricos", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "timeline": "Linha do tempo", "bce": "a.C.", "ce": "d.C.", "clickOrder": "Clique nas entradas da mais antiga para a mais recente.", "reset": "Reiniciar", "wellDone": "Ordem perfeita!", "tryAgain": "Ainda não — continue.", "yearsBetween": "Anos entre as duas entradas selecionadas:", "pickTwo": "Escolha duas entradas", "add": "Adicionar", "title": "Título", "year": "Ano", "detail": "Detalhe", "records": "Meus registros", "remove": "Remover", "plan": "Meu plano", "generate": "Gerar", "result": "Resultado", "checklist": "Checklist", "layers": "Camadas, da mais recente para a mais antiga — clique nessa ordem:", "distance": "Distância (km)", "speed": "Velocidade (km/dia)", "days": "Dias estimados:", "scaleCm": "Distância no mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distância real (km):", "base": "Lado da base (m)", "height": "Altura (m)", "volume": "Volume (m³):", "slope": "Ângulo de inclinação (°):", "person": "Pessoa", "parent": "Pai/mãe ou ancestral", "tradition": "Tradição", "when": "Quando / ocasião", "coin": "Moeda / peça", "origin": "Origem", "story": "Semente de história", "transcribe": "Copie o termo exatamente:", "verify": "Verificar", "exact": "Cópia exata!", "differs": "Diferente — compare letra a letra."}, "es": {"facts": "Datos históricos", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "timeline": "Línea de tiempo", "bce": "a. C.", "ce": "d. C.", "clickOrder": "Haz clic en las entradas de la más antigua a la más reciente.", "reset": "Reiniciar", "wellDone": "¡Orden perfecto!", "tryAgain": "Todavía no — sigue.", "yearsBetween": "Años entre las dos entradas elegidas:", "pickTwo": "Elige dos entradas", "add": "Añadir", "title": "Título", "year": "Año", "detail": "Detalle", "records": "Mis registros", "remove": "Quitar", "plan": "Mi plan", "generate": "Generar", "result": "Resultado", "checklist": "Lista", "layers": "Capas, de la más reciente a la más antigua — haz clic en ese orden:", "distance": "Distancia (km)", "speed": "Velocidad (km/día)", "days": "Días estimados:", "scaleCm": "Distancia en el mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distancia real (km):", "base": "Lado de la base (m)", "height": "Altura (m)", "volume": "Volumen (m³):", "slope": "Ángulo de inclinación (°):", "person": "Persona", "parent": "Padre/madre o ancestro", "tradition": "Tradición", "when": "Cuándo / ocasión", "coin": "Moneda / pieza", "origin": "Origen", "story": "Semilla de historia", "transcribe": "Copia el término exactamente:", "verify": "Verificar", "exact": "¡Copia exacta!", "differs": "Diferente — compara letra a letra."}}, "toolTitle": {"en": "Legend story builder", "pt": "Construtor de histórias de lendas", "es": "Constructor de historias de leyendas"}, "roleNames": {"en": "Historian", "pt": "Historiador", "es": "Historiador"}};
+const NS='ara2880:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const fmtY=y=>y<0?Math.abs(y)+' '+S().bce:y+' '+S().ce;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function timelineHTML(){return '<div class="tl">'+[...C().items].sort((a,b)=>a.year-b.year).map(i=>`<div><strong>${fmtY(i.year)}</strong> — ${escH(i.name[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')+'</div>'}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='timeline'){
+  const order=[...C().items.keys()].sort((a,b)=>C().items[a].year-C().items[b].year);
+  let picked=[];
+  el.innerHTML=`<p>${S().clickOrder}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button>
+  <h3>${S().timeline}</h3>${timelineHTML()}
+  <h3>${S().pickTwo}</h3><select id="a">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <select id="b">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <p id="diff"></p>`;
+  const shuffled=[...C().items.keys()].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(x=>`<button data-x="${x}" class="${picked.includes(x)?'done':''}">${escH(C().items[x].name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x;if(picked.includes(x))return;picked.push(x);
+    $('msg').textContent=picked.length<order.length?S().tryAgain:(JSON.stringify(picked)===JSON.stringify(order)?S().wellDone:S().tryAgain);draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+  const upd=()=>{$('diff').textContent=S().yearsBetween+' '+Math.abs(C().items[$('a').value].year-C().items[$('b').value].year)};
+  $('a').onchange=upd;$('b').onchange=upd;$('b').selectedIndex=C().items.length-1;upd();
+ }
+ else if(k==='plan'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select></label>
+  <div class="card" id="selInfo"></div><h3>${S().checklist}</h3>`+
+  C().terms.map((t,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</label>`).join('')+
+  `<button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  const info=()=>{const i=C().items[$('sel').value];$('selInfo').innerHTML=`<strong>${escH(i.name[lang])}</strong> (${fmtY(i.year)})<br>${escH(i.detail[lang])}`};
+  $('sel').onchange=info;info();
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=()=>localStorage.setItem(NS+'plan',JSON.stringify([...el.querySelectorAll('.ck:checked')].map(y=>+y.value))));
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const steps=[...el.querySelectorAll('.ck:checked')].map(y=>C().terms[y.value].term[lang]);
+   $('out').textContent=S().plan+': '+i.name[lang]+' ('+fmtY(i.year)+') — '+steps.join(' → ')};
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().title} <input id="t1"></label><label>${S().year} <input id="t2" type="number"></label>
+  <label>${S().detail} <input id="t3"></label><button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> ${r.y?fmtY(+r.y):''} — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,y:$('t2').value,d:$('t3').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value=$('t3').value='';draw()};
+  draw();
+ }
+ else if(k==='scale'){
+  el.innerHTML=`<label>${S().scaleCm} <input id="cm" type="number" value="5" min="0" step="0.1"></label>
+  <label>${S().scaleRatio} <input id="ratio" type="number" value="1000000" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().realKm+' '+(($('cm').value*$('ratio').value)/100000).toLocaleString()};
+  $('cm').oninput=upd;$('ratio').oninput=upd;upd();
+ }
+ else if(k==='geometry'){
+  el.innerHTML=`<label>${S().base} <input id="base" type="number" value="230" min="1"></label>
+  <label>${S().height} <input id="h" type="number" value="147" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{const b=+$('base').value,h=+$('h').value;const vol=(b*b*h/3).toLocaleString(undefined,{maximumFractionDigits:0});
+   const ang=(Math.atan(h/(b/2))*180/Math.PI).toFixed(1);$('out').textContent=S().volume+' '+vol+' · '+S().slope+' '+ang};
+  $('base').oninput=upd;$('h').oninput=upd;upd();
+ }
+ else if(k==='voyage'){
+  el.innerHTML=`<label>${S().distance} <input id="dist" type="number" value="6000" min="0"></label>
+  <label>${S().speed} <input id="spd" type="number" value="150" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().days+' '+Math.ceil($('dist').value/Math.max(1,$('spd').value))};
+  $('dist').oninput=upd;$('spd').oninput=upd;upd();
+ }
+ else if(k==='transcribe'){
+  const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+  el.innerHTML=`<p>${S().transcribe}</p><div class="card"><strong id="target">${escH(t.term[lang])}</strong><br><small>${escH(t.def[lang])}</small></div>
+  <input id="inp" style="width:100%"><button id="ver">${S().verify}</button><p id="out"></p><h3>${S().timeline}</h3>${timelineHTML()}`;
+  $('ver').onclick=()=>{$('out').textContent=$('inp').value.trim()===t.term[lang]?S().exact:S().differs};
+ }
+ else if(k==='strata'){
+  const layers=[...C().items].sort((a,b)=>b.year-a.year);let picked=[];
+  el.innerHTML=`<p>${S().layers}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button><h3>${S().timeline}</h3>${timelineHTML()}`;
+  const shuffled=[...layers].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(i=>`<button data-n="${escH(i.name.en)}" class="${picked.includes(i.name.en)?'done':''}">${escH(i.name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(picked.includes(b.dataset.n))return;picked.push(b.dataset.n);
+    const ok=JSON.stringify(picked)===JSON.stringify(layers.slice(0,picked.length).map(i=>i.name.en));
+    $('msg').textContent=picked.length===layers.length&&ok?S().wellDone:S().tryAgain;draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+ }
+ else if(k==='story'){
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+   const f=C().facts[Math.floor(Math.random()*C().facts.length)][lang];
+   $('out').textContent=S().story+': '+i.name[lang]+' ('+fmtY(i.year)+'). '+i.detail[lang]+' '+t.term[lang]+': '+t.def[lang]+' '+f};
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
